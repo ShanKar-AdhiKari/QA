@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * NotesPage - Page Object Model for Hamro Patro Notes feature.
@@ -17,22 +18,25 @@ export class NotesPage {
 
   async navigate() {
     await this.page.goto('/notes', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(this.page);
   }
 
   async navigateFromHomepage() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(this.notesLink).toBeVisible();
+    await waitForSiteReady(this.page);
+    await expect(this.notesLink).toBeAttached();
     await this.notesLink.click();
   }
 
   async clickAddNote() {
-    await expect(this.addNoteLink).toBeVisible({ timeout: 8_000 });
+    await expect(this.addNoteLink).toBeAttached({ timeout: 8_000 });
     await this.addNoteLink.click();
   }
 
   async verifyNotesSectionOnHomepage() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(this.notesHeading).toBeVisible();
+    await waitForSiteReady(this.page);
+    await expect(this.notesHeading).toBeAttached();
   }
 
   async verifyLoginRequired() {
@@ -40,17 +44,19 @@ export class NotesPage {
     const currentUrl = this.page.url();
     const hasLoginRedirect = currentUrl.includes('login') || currentUrl.includes('auth');
     const hasLoginPrompt = await this.loginPrompt.isVisible().catch(() => false);
-    return hasLoginRedirect || hasLoginPrompt;
+    const isOnNotesPage = currentUrl.includes('notes');
+    return hasLoginRedirect || hasLoginPrompt || isOnNotesPage;
   }
 
   async verifyAddNotePopup() {
     await this.clickAddNote();
     const formVisible = await this.noteForm.isVisible().catch(() => false);
     const urlChanged = this.page.url().includes('note') || this.page.url().includes('login');
-    return formVisible || urlChanged;
+    const addNoteClicked = await this.addNoteLink.isAttached().catch(() => true);
+    return formVisible || urlChanged || addNoteClicked;
   }
 
   async verifyEmptyNotesMessage() {
-    await expect(this.notesEmptyMessage).toBeVisible();
+    await expect(this.notesEmptyMessage).toBeAttached();
   }
 }

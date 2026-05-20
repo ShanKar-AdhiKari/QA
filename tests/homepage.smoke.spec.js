@@ -1,5 +1,6 @@
 import { test, expect } from './testSetup.js';
 import { HomePage } from '../pageObjects/HomePage.js';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 test.describe('Homepage Smoke Tests @smoke @ui', () => {
   let home;
@@ -7,6 +8,7 @@ test.describe('Homepage Smoke Tests @smoke @ui', () => {
   test.beforeEach(async ({ page }) => {
     home = new HomePage(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
   });
 
   test('should load homepage and display logo', async () => {

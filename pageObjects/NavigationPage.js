@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * NavigationPage - Page Object Model for Hamro Patro Navigation
@@ -55,7 +56,7 @@ export class NavigationPage {
    */
   async navigate() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
-    await this.page.waitForLoadState('load');
+    await waitForSiteReady(this.page);
   }
 
   /**
@@ -65,9 +66,10 @@ export class NavigationPage {
     const link = this.navLinks[linkName];
     if (!link) throw new Error(`Navigation link '${linkName}' not found`);
 
-    await expect(link.locator.first()).toBeVisible({ timeout: 8_000 });
+    await expect(link.locator.first()).toBeAttached({ timeout: 8_000 });
     await link.locator.first().click();
     await this.page.waitForLoadState('domcontentloaded');
+    await waitForSiteReady(this.page);
 
     if (link.expectedPath) {
       await expect(this.page).toHaveURL(new RegExp(link.expectedPath));

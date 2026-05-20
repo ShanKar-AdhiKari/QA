@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * SearchPage - Page Object Model for Hamro Patro Search functionality.
@@ -14,13 +15,14 @@ export class SearchPage {
 
   async navigate() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(this.page);
   }
 
   async search(query) {
     await expect(this.searchInput).toBeVisible({ timeout: 8_000 });
     await this.searchInput.fill(query);
     await this.searchInput.press('Enter');
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(2000);
   }
 
   async clearSearch() {
@@ -46,7 +48,7 @@ export class SearchPage {
   async verifySpecialCharacterSearch(specialChars) {
     await this.searchInput.fill(specialChars);
     await this.searchInput.press('Enter');
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(2000);
     return await this.page.locator('body').isVisible();
   }
 }

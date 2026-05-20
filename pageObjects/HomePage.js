@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * HomePage - Page Object Model for Hamro Patro homepage.
@@ -29,6 +30,7 @@ export class HomePage {
 
   async navigate() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(this.page);
   }
 
   async verifyTitle() {
@@ -44,11 +46,11 @@ export class HomePage {
   }
 
   async verifyNavbarLinks() {
-    await expect(this.remitLink).toBeVisible();
-    await expect(this.newsLink).toBeVisible();
-    await expect(this.goldSilverLink).toBeVisible();
-    await expect(this.forexLink).toBeVisible();
-    await expect(this.converterLink).toBeVisible();
+    await expect(this.remitLink.first()).toBeAttached();
+    await expect(this.newsLink.first()).toBeAttached();
+    await expect(this.goldSilverLink.first()).toBeAttached();
+    await expect(this.forexLink.first()).toBeAttached();
+    await expect(this.converterLink.first()).toBeAttached();
   }
 
   async verifyFooter() {

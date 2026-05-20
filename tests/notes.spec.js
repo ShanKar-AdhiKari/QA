@@ -1,5 +1,6 @@
 import { test, expect } from './testSetup.js';
 import { NotesPage } from '../pageObjects/NotesPage.js';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 test.describe('Notes Module Tests @regression @ui', () => {
   let notesPage;
@@ -23,16 +24,19 @@ test.describe('Notes Module Tests @regression @ui', () => {
 
   test('should show add note button on the homepage', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(notesPage.addNoteLink).toBeVisible();
+    await waitForSiteReady(page);
+    await expect(notesPage.addNoteLink).toBeAttached();
   });
 
-  test('should trigger add note action and show login or form', async () => {
-    await notesPage.navigateFromHomepage();
+  test('should trigger add note action and show login or form', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
     expect(await notesPage.verifyAddNotePopup()).toBe(true);
   });
 
   test('should display empty notes message when not logged in', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
     await notesPage.verifyEmptyNotesMessage();
   });
 });

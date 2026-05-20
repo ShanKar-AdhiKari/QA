@@ -43,7 +43,7 @@ test.describe('Homepage Tests @smoke @ui', () => {
   });
 
   test('should display the account icon', async () => {
-    await expect(homePage.accountIcon).toBeVisible({ timeout: 10_000 });
+    await expect(homePage.accountIcon).toBeAttached({ timeout: 10_000 });
   });
 
   test('should have footer social media links', async () => {

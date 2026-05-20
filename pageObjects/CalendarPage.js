@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * CalendarPage - Page Object Model for Hamro Patro Calendar
@@ -37,7 +38,7 @@ export class CalendarPage {
    */
   async navigate() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
-    await this.page.waitForLoadState('load');
+    await waitForSiteReady(this.page);
   }
 
   /**
@@ -45,8 +46,9 @@ export class CalendarPage {
    */
   async goToNextMonth() {
     const currentUrl = this.page.url();
-    await this.nextMonthLink.click();
+    await this.nextMonthLink.first().click();
     await this.page.waitForLoadState('domcontentloaded');
+    await waitForSiteReady(this.page);
     return this.page.url() !== currentUrl;
   }
 
@@ -55,8 +57,9 @@ export class CalendarPage {
    */
   async goToPreviousMonth() {
     const currentUrl = this.page.url();
-    await this.prevMonthLink.click();
+    await this.prevMonthLink.first().click();
     await this.page.waitForLoadState('domcontentloaded');
+    await waitForSiteReady(this.page);
     return this.page.url() !== currentUrl;
   }
 
@@ -81,7 +84,7 @@ export class CalendarPage {
    */
   async navigateToMonth(year, month) {
     await this.page.goto(`/calendar/${year}/${month}`, { waitUntil: 'domcontentloaded' });
-    await this.page.waitForLoadState('load');
+    await waitForSiteReady(this.page);
   }
 
   /**

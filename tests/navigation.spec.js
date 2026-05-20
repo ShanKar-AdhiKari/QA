@@ -1,5 +1,6 @@
 import { test, expect } from './testSetup.js';
 import { NavigationPage } from '../pageObjects/NavigationPage.js';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 test.describe('Navigation Tests @smoke @ui', () => {
   let navPage;
@@ -71,11 +72,11 @@ test.describe('Navigation Tests @smoke @ui', () => {
   test('should return to homepage when clicking site name', async ({ page }) => {
     // Navigate away first
     await navPage.clickNavLink('news');
-    await page.waitForLoadState('domcontentloaded');
 
     // Click the site name / home link
     await page.locator('a[href="/"]').first().click();
     await page.waitForLoadState('domcontentloaded');
+    await waitForSiteReady(page);
     await expect(page).toHaveURL(/hamropatro\.com/);
   });
 });
