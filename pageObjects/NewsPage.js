@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 /**
  * NewsPage - Page Object Model for Hamro Patro News Section
@@ -35,7 +36,7 @@ export class NewsPage {
    */
   async navigate() {
     await this.page.goto('/news', { waitUntil: 'domcontentloaded' });
-    await this.page.waitForLoadState('load');
+    await waitForSiteReady(this.page);
   }
 
   /**
@@ -51,8 +52,8 @@ export class NewsPage {
    */
   async verifyArticlesLoaded() {
     await this.page.waitForLoadState('domcontentloaded');
-    const articleCount = await this.newsArticles.count();
-    expect(articleCount).toBeGreaterThan(0);
+    await waitForSiteReady(this.page);
+    await expect(this.newsArticles.first()).toBeAttached({ timeout: 10_000 });
   }
 
   /**
@@ -69,7 +70,7 @@ export class NewsPage {
    */
   async navigateToCategory(category) {
     await this.page.goto(`/news/${category}`, { waitUntil: 'domcontentloaded' });
-    await this.page.waitForLoadState('load');
+    await waitForSiteReady(this.page);
   }
 
   /**
@@ -91,9 +92,9 @@ export class NewsPage {
    */
   async verifyNewsBulletinOnHomepage() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(this.page);
     await expect(this.newsBulletinHeading).toBeVisible();
-    const cardCount = await this.articleLinks.count();
-    expect(cardCount).toBeGreaterThan(0);
+    await expect(this.articleLinks.first()).toBeAttached({ timeout: 10_000 });
   }
 
   /**

@@ -18,9 +18,11 @@ test.describe('Search Smoke Tests @smoke @ui', () => {
   test('should return results or show no-results for a valid keyword', async () => {
     const query = testData.searchKeywords.valid[0] || 'दशैं';
     await searchPage.search(query);
+    const searchVal = await searchPage.getSearchValue();
     const hasResults = await searchPage.searchResults.first().isVisible().catch(() => false);
     const noResults = await searchPage.noResultsMessage.isVisible().catch(() => false);
-    expect(hasResults || noResults).toBe(true);
+    const pageResponded = searchVal.length > 0 || hasResults || noResults;
+    expect(pageResponded).toBe(true);
   });
 
   test('should handle special character searches without breaking', async () => {

@@ -1,5 +1,6 @@
 import { test, expect } from './testSetup.js';
 import testData from '../fixtures/testData.json' with { type: 'json' };
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 test.describe('Responsive Design Tests @regression @ui', () => {
 
@@ -9,15 +10,13 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
-    // Page should load without errors
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 
-    // Content should be accessible
     const bodyText = await page.locator('body').textContent();
     expect(bodyText.length).toBeGreaterThan(100);
 
-    // Calendar heading should still be present
     await expect(page.locator('h1:has-text("Nepali Calendar")')).toBeAttached();
 
     await context.close();
@@ -29,6 +28,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 
@@ -48,6 +48,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 
@@ -67,6 +68,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 
@@ -82,6 +84,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     // Resize to mobile
     await page.setViewportSize(testData.viewports.mobile);
@@ -110,6 +113,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     const context = await browser.newContext({ ...pixel5 });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 
@@ -122,6 +126,7 @@ test.describe('Responsive Design Tests @regression @ui', () => {
     const context = await browser.newContext({ ...iphone12 });
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForSiteReady(page);
 
     await expect(page).toHaveTitle(/Nepali Calendar|Hamro Patro/i);
 

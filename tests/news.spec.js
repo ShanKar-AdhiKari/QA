@@ -1,5 +1,6 @@
 import { test, expect } from './testSetup.js';
 import { NewsPage } from '../pageObjects/NewsPage.js';
+import { waitForSiteReady } from '../utils/pageHelper.js';
 
 test.describe('News Module Tests @regression @ui', () => {
   let newsPage;
@@ -24,6 +25,7 @@ test.describe('News Module Tests @regression @ui', () => {
 
   test('should have clickable article links', async () => {
     await newsPage.navigate();
+    await expect(newsPage.articleLinks.first()).toBeAttached({ timeout: 10_000 });
     const links = await newsPage.getArticleLinks();
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
@@ -63,7 +65,7 @@ test.describe('News Module Tests @regression @ui', () => {
 
   test('should display news article images on homepage bulletin', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const imageCount = await newsPage.newsCardImages.count();
-    expect(imageCount).toBeGreaterThan(0);
+    await waitForSiteReady(page);
+    await expect(newsPage.newsCardImages.first()).toBeAttached({ timeout: 10_000 });
   });
 });
